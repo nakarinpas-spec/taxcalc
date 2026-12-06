@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วิธีคำนวณภาษีเงินได้บุคคลธรรมดาด้วยตัวเอง 4 ขั้นตอน (ปี 2569)</title>
+<meta name="description" content="สอนคำนวณภาษีเงินได้บุคคลธรรมดาด้วยตัวเองแบบง่าย 4 ขั้นตอน เงินได้ หักค่าใช้จ่าย หักลดหย่อน คิดภาษีขั้นบันได พร้อมตัวอย่าง">
+<link rel="canonical" href="https://nakarinpas-spec.github.io/taxcalc/how-to-calculate-tax.html">
+<meta property="og:title" content="วิธีคำนวณภาษีเงินได้บุคคลธรรมดาด้วยตัวเอง 4 ขั้นตอน (ปี 2569)">
+<meta property="og:description" content="สอนคำนวณภาษีเงินได้บุคคลธรรมดาด้วยตัวเองแบบง่าย 4 ขั้นตอน เงินได้ หักค่าใช้จ่าย หักลดหย่อน คิดภาษีขั้นบันได พร้อมตัวอย่าง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f5f7fb;--card:#fff;--text:#1f2937;--muted:#6b7280;--line:#e5e7eb;--primary:#2563eb;--primary-soft:#eff6ff;--amber-soft:#fffbeb;--green-soft:#ecfdf5}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Sarabun",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:17px}
+  nav{background:#1e3a8a;padding:10px 16px;text-align:center}
+  nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:600;font-size:.95rem;display:inline-block}
+  article{max-width:820px;margin:0 auto;padding:24px 16px 40px}
+  h1{font-size:1.8rem;line-height:1.35;margin:8px 0 6px}
+  h2{font-size:1.35rem;margin:34px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  h3{font-size:1.1rem;margin:22px 0 6px}
+  .meta{color:var(--muted);font-size:.9rem}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+  .answer{background:var(--primary-soft);border-color:#bfdbfe}
+  .note{background:var(--amber-soft);border-color:#fde68a;font-size:.95rem}
+  .table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0}
+  table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:480px}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f1f5f9;font-weight:700}
+  .cta{display:block;text-align:center;background:var(--primary);color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:12px;margin:22px 0;font-size:1.05rem}
+  .cta:hover{opacity:.92}
+  .ad-slot{border:1px dashed #cbd5e1;border-radius:12px;padding:14px;text-align:center;color:#94a3b8;font-size:.85rem;margin:20px 0}
+  .related{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:30px}
+  .related h2{margin-top:0;border:none;font-size:1.15rem}
+  .related ul{margin:0}
+  .list a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;text-decoration:none;color:var(--text)}
+  .list a b{color:var(--primary)}
+  .list a span{display:block;color:var(--muted);font-size:.92rem}
+  ul,ol{padding-left:22px}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 16px 40px}
+  footer a{color:var(--muted)}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "อัตราภาษีขั้นสูงสุดกับอัตราภาษีเฉลี่ยต่างกันอย่างไร?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "อัตราขั้นสูงสุดคืออัตราของขั้นบันไดสุดท้ายที่เงินได้สุทธิไปถึง ส่วนอัตราเฉลี่ยคือภาษีทั้งหมดหารด้วยเงินได้ทั้งปี ซึ่งจะต่ำกว่าอัตราขั้นสูงสุดเสมอ"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ทำไมต้องรู้อัตราภาษีขั้นสูงสุดของตัวเอง?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "เพราะใช้ประมาณได้ว่าการซื้อของลดหย่อนจะช่วยประหยัดภาษีได้เท่าไร เช่น อยู่ขั้น 10% ซื้อกองทุนลดหย่อน 10,000 บาท จะประหยัดภาษีได้ประมาณ 1,000 บาท"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <a href="./">🧮 เครื่องคิดเลขภาษี</a>
+  <a href="articles.html">📚 บทความทั้งหมด</a>
+  <a href="deductions.html">💡 ลดหย่อนภาษี 2569</a>
+  <a href="about.html">ℹ️ เกี่ยวกับเรา</a>
+</nav>
+
+<article>
+  <h1>วิธีคำนวณภาษีเงินได้ด้วยตัวเอง 4 ขั้นตอน</h1>
+  <p class="meta">ปีภาษี 2569</p>
+
+  <div class="box answer">
+    <b>สูตรเดียวจำง่าย:</b><br>
+    <b>เงินได้ทั้งปี − ค่าใช้จ่าย − ค่าลดหย่อน = เงินได้สุทธิ</b> → นำเงินได้สุทธิไปคิดภาษีแบบขั้นบันได
+  </div>
+
+  <h2>ขั้นที่ 1: รวมเงินได้ทั้งปี</h2>
+  <p>รวมเงินเดือนทั้ง 12 เดือน โบนัส ค่าล่วงเวลา และเงินได้อื่นๆ ที่ได้รับตั้งแต่ 1 มกราคม ถึง 31 ธันวาคม ดูยอดรวมได้จาก<a href="withholding-tax.html">หนังสือรับรองการหักภาษี ณ ที่จ่าย (50 ทวิ)</a> ที่นายจ้างให้มา</p>
+
+  <h2>ขั้นที่ 2: หักค่าใช้จ่าย</h2>
+  <p>เงินเดือนและค่าจ้าง (เงินได้ประเภท 40(1) และ 40(2)) หักค่าใช้จ่ายได้ <b>50% แต่รวมกันไม่เกิน 100,000 บาท</b> คนที่เงินเดือนตั้งแต่ประมาณ 16,700 บาทขึ้นไป จะหักได้เต็ม 100,000 บาท</p>
+
+  <h2>ขั้นที่ 3: หักค่าลดหย่อน</h2>
+  <p>ทุกคนได้ลดหย่อนส่วนตัว 60,000 บาท บวกประกันสังคมที่จ่ายจริง และค่าลดหย่อนอื่นที่มี เช่น ประกันชีวิต กองทุน RMF/ThaiESG ดอกเบี้ยบ้าน ดูครบทุกรายการได้ที่ <a href="deductions.html">ลดหย่อนภาษี 2569 มีอะไรบ้าง</a></p>
+
+  <h2>ขั้นที่ 4: คิดภาษีแบบขั้นบันได</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>เงินได้สุทธิ (บาท)</th><th>อัตราภาษี</th></tr></thead>
+    <tbody>
+      <tr><td>0 – 150,000</td><td>ยกเว้น</td></tr>
+      <tr><td>150,001 – 300,000</td><td>5%</td></tr>
+      <tr><td>300,001 – 500,000</td><td>10%</td></tr>
+      <tr><td>500,001 – 750,000</td><td>15%</td></tr>
+      <tr><td>750,001 – 1,000,000</td><td>20%</td></tr>
+      <tr><td>1,000,001 – 2,000,000</td><td>25%</td></tr>
+      <tr><td>2,000,001 – 5,000,000</td><td>30%</td></tr>
+      <tr><td>5,000,001 ขึ้นไป</td><td>35%</td></tr>
+    </tbody>
+  </table></div>
+  <p>⚠️ <b>เข้าใจผิดบ่อย:</b> ไม่ได้เอาเงินได้สุทธิทั้งก้อนคูณอัตราสูงสุด แต่ต้อง<b>คิดแยกทีละขั้น</b> แล้วนำมารวมกัน</p>
+
+  <div class="ad-slot">พื้นที่โฆษณา</div>
+
+  <h2>ตัวอย่าง: เงินเดือน 35,000 บาท</h2>
+  <ol>
+    <li>เงินได้ทั้งปี: 35,000 × 12 = <b>420,000</b> บาท</li>
+    <li>หักค่าใช้จ่าย 50% แต่ไม่เกิน 100,000 → เหลือ <b>320,000</b> บาท</li>
+    <li>หักลดหย่อนส่วนตัว 60,000 + ประกันสังคม 9,000 → เงินได้สุทธิ <b>251,000</b> บาท</li>
+    <li>คิดภาษี: 150,000 แรกยกเว้น + ส่วนที่เหลือ 101,000 × 5% = <b>5,050 บาท</b></li>
+  </ol>
+  <p>ดูภาษีของเงินเดือนอื่นๆ ได้ที่ <a href="salary-tax.html">ตารางภาษีตามเงินเดือน</a></p>
+  <a class="cta" href="./">🧮 คำนวณภาษีของคุณเองแบบละเอียด (ฟรี) →</a>
+
+  <h2>คำถามที่พบบ่อย</h2>
+  <h3>อัตราภาษีขั้นสูงสุดกับอัตราภาษีเฉลี่ยต่างกันอย่างไร?</h3>
+  <p>อัตราขั้นสูงสุดคืออัตราของขั้นบันไดสุดท้ายที่เงินได้สุทธิไปถึง ส่วนอัตราเฉลี่ยคือภาษีทั้งหมดหารด้วยเงินได้ทั้งปี ซึ่งจะต่ำกว่าอัตราขั้นสูงสุดเสมอ</p>
+  <h3>ทำไมต้องรู้อัตราภาษีขั้นสูงสุดของตัวเอง?</h3>
+  <p>เพราะใช้ประมาณได้ว่าการซื้อของลดหย่อนจะช่วยประหยัดภาษีได้เท่าไร เช่น อยู่ขั้น 10% ซื้อกองทุนลดหย่อน 10,000 บาท จะประหยัดภาษีได้ประมาณ 1,000 บาท</p>
+<div class="related">
+  <h2>📚 บทความที่เกี่ยวข้อง</h2>
+  <ul>
+    <li><a href="who-must-file.html">ใครต้องยื่นภาษี? รายได้เท่าไรต้องยื่น</a></li>
+    <li><a href="how-to-file-online.html">วิธียื่นภาษีออนไลน์ทีละขั้นตอน</a></li>
+    <li><a href="tax-refund.html">ขอคืนภาษี ได้เงินคืนเมื่อไร? เช็กสถานะยังไง</a></li>
+    <li><a href="withholding-tax.html">ภาษีหัก ณ ที่จ่าย และหนังสือ 50 ทวิ คืออะไร</a></li>
+    <li><a href="bonus-tax.html">โบนัสเสียภาษีเท่าไร? พร้อมตัวอย่างคำนวณ</a></li>
+  </ul>
+  <p style="margin:8px 0 0"><a href="articles.html">ดูบทความทั้งหมด →</a></p>
+</div>
+</article>
+
+<footer>
+  ข้อมูลบนเว็บไซต์นี้เป็นความรู้ทั่วไปและการประมาณการเบื้องต้น ไม่ใช่คำแนะนำทางภาษีหรือการลงทุน โปรดตรวจสอบเงื่อนไขล่าสุดกับกรมสรรพากรก่อนยื่นภาษี<br>
+  เว็บไซต์นี้อาจได้รับค่าคอมมิชชันจากลิงก์บางลิงก์ โดยไม่มีค่าใช้จ่ายเพิ่มสำหรับผู้อ่าน<br><br>
+  <a href="./">เครื่องคิดเลขภาษี</a> • <a href="articles.html">บทความทั้งหมด</a> • <a href="about.html">เกี่ยวกับเรา</a> • <a href="contact.html">ติดต่อเรา</a> • <a href="privacy.html">นโยบายความเป็นส่วนตัว</a>
+</footer>
+</body>
+</html>
