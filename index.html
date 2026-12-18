@@ -432,8 +432,17 @@
       <div id="tipBox" class="tip" style="display:none">
         <h3>💡 ยังลดหย่อนเพิ่มได้อีก</h3>
         <ul id="tipList"></ul>
-        <!-- ใส่ลิงก์ Affiliate ของคุณตรงนี้ -->
-        <a class="btn" href="#" target="_blank" rel="sponsored noopener">ดูกองทุนลดหย่อนภาษี →</a>
+        <a class="btn" href="rmf-vs-thaiesg.html">เทียบ RMF กับ ThaiESG →</a>
+      </div>
+
+      <div id="payBox" class="tip" style="display:none;background:#eef2ff;border-color:#c7d2fe">
+        <h3 style="color:#1e40af">💳 จ่ายก้อนเดียวไม่ไหว?</h3>
+        <ul>
+          <li id="payInst"><b>ผ่อน 3 งวดกับสรรพากร</b> ไม่มีดอกเบี้ย (ภาษี 3,000 บาทขึ้นไป + ยื่นทันกำหนด) · <a href="pay-tax-installment.html">ดูวิธี</a></li>
+          <li><b>จ่ายด้วยบัตรเครดิต</b> แล้วแบ่งจ่ายตามโปรธนาคาร · <a href="pay-tax-by-credit-card.html">เทียบ 2 วิธี</a></li>
+        </ul>
+        <a class="btn" href="https://invl.me/cloezl3" target="_blank" rel="sponsored noopener">ยังไม่มีบัตร? สมัครบัตรเครดิต KTC →</a>
+        <p class="muted" style="font-size:.78rem;margin:8px 0 0">ลิงก์พันธมิตร: เว็บอาจได้ค่าตอบแทนเมื่อสมัครผ่านลิงก์นี้ ไม่มีค่าใช้จ่ายเพิ่ม · ควรสมัครเมื่อจ่ายบัตรเต็มได้ทุกเดือนเท่านั้น</p>
       </div>
     </section>
 
@@ -610,6 +619,9 @@ function calculate() {
     $('resultSub').textContent = tax > 0 ? `เฉลี่ยเดือนละ ${fmt(tax / 12)} บาท` : (gross ? 'ไม่ต้องเสียภาษี 🎉' : '');
   }
 
+  const toPay = withheld > 0 ? diff : tax;
+  $('payBox').style.display = toPay > 0 ? 'block' : 'none';
+  $('payInst').style.display = toPay >= 3000 ? 'list-item' : 'none';
   updateViz(gross, expense, deductions + donation, net, tax);
   // ตารางขั้นบันได
   $('bracketTable').innerHTML = '<tr><td><b>เงินได้สุทธิ</b></td><td><b>อัตรา</b></td><td><b>ภาษี</b></td></tr>' +
