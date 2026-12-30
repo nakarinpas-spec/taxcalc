@@ -16,10 +16,10 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <title>ล่าเงินที่คุณลืม: เช็กลดหย่อนภาษีที่ลืมกรอก ใน 1 นาที 2569 | คิดภาษี</title>
-<meta name="description" content="ตอบคำถาม ใช่/ไม่ใช่ แล้วดูว่าคุณลืมลดหย่อนอะไร เสียภาษีเกินไปเท่าไหร่ ประกันสังคม พ่อแม่ ประกัน ดอกเบี้ยบ้าน คำนวณฟรีในเครื่อง ไม่เก็บข้อมูล">
+<meta name="description" content="ตอบคำถาม ใช่/ไม่ใช่ แล้วดูว่าคุณลืมลดหย่อนอะไร เสียภาษีเกินไปเท่าไหร่ ประกันสังคม พ่อแม่ ประกัน ดอกเบี้ยบ้าน คำนวณฟรีในเครื่องคุณ ตัวเลขไม่ถูกส่งออกไป">
 <link rel="canonical" href="https://kidphasith.com/forgotten-deductions.html">
 <meta property="og:title" content="ล่าเงินที่คุณลืม: เช็กลดหย่อนภาษีที่ลืมกรอก ใน 1 นาที 2569">
-<meta property="og:description" content="ตอบคำถาม ใช่/ไม่ใช่ แล้วดูว่าคุณลืมลดหย่อนอะไร เสียภาษีเกินไปเท่าไหร่ ประกันสังคม พ่อแม่ ประกัน ดอกเบี้ยบ้าน คำนวณฟรีในเครื่อง ไม่เก็บข้อมูล">
+<meta property="og:description" content="ตอบคำถาม ใช่/ไม่ใช่ แล้วดูว่าคุณลืมลดหย่อนอะไร เสียภาษีเกินไปเท่าไหร่ ประกันสังคม พ่อแม่ ประกัน ดอกเบี้ยบ้าน คำนวณฟรีในเครื่องคุณ ตัวเลขไม่ถูกส่งออกไป">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -302,13 +302,14 @@
   .fd-small{font-size:.9rem}
   .fd-cta2{background:#0f766e!important}
 </style>
+<script src="tax-engine.js"></script>
 <script>
 (function(){
 const $ = id => document.getElementById(id);
 const num = el => { const v = parseFloat(String(el && el.value || '').replace(/,/g, '')); return isNaN(v) || v < 0 ? 0 : v; };
 const fmt = n => Math.round(n).toLocaleString('th-TH');
-const BR = [[150000,0],[300000,.05],[500000,.10],[750000,.15],[1000000,.20],[2000000,.25],[5000000,.30],[Infinity,.35]];
-function tax(net){ let t=0,p=0; for(const [c,r] of BR){ if(net>p) t+=(Math.min(net,c)-p)*r; p=c; } return t; }
+const RULES = KidTax.RULES[2569];
+function tax(net){ return KidTax.progressiveTax(net, RULES).tax; }
 const TEA = 50;
 // each question: id, q, hint, inputs (html), value(salaryYear) -> deduction amount, link
 const Q = [

@@ -24,7 +24,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 
 <!-- ===== Google AdSense: ใส่โค้ดของคุณตรงนี้เมื่อได้รับอนุมัติ =====
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXX" crossorigin="anonymous"></script>
 -->
 
 <style>
@@ -80,6 +79,9 @@
 .warnbox{font-size:.85rem;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;margin:8px 0}
 details.how{margin:10px 0;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px}details.how summary{cursor:pointer;font-weight:600;color:#1e40af}
 details.how table{width:100%;font-size:.85rem;margin-top:6px}details.how td:last-child{text-align:right;white-space:nowrap}
+.unsup{margin-top:12px;font-size:.84rem;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:10px 12px;color:#475569;grid-column:1/-1}.unsup ul{margin:6px 0;padding-left:18px}
+label.other{font-size:.86rem;color:#92400e}.adlabel{font-size:.72rem;color:#64748b;margin:0 0 6px;text-transform:none}
+td.incl{font-size:.78rem;color:#475569;line-height:1.5;padding-top:8px}
 </style>
 <script type="application/ld+json">
 [
@@ -294,10 +296,11 @@ details.how table{width:100%;font-size:.85rem;margin-top:6px}details.how td:last
           <small>จากนายจ้าง (เงินได้ 40(1))</small>
           <input type="text" inputmode="numeric" id="bonus" placeholder="0">
         </label>
-        <label>รายได้ฟรีแลนซ์ / ค่าจ้างทั้งปี
-          <small>เงินได้ 40(2) เช่น ค่านายหน้า ค่าจ้างทำงาน</small>
+        <label>เงินได้ 40(2) ทั้งปี — ค่าจ้างทำงาน ค่านายหน้า ค่าธรรมเนียม
+          <small>เช่น รับจ้างทำงานเป็นครั้งคราว ค่านายหน้า · <b>ไม่ใช่</b> รายได้ขายของ/ธุรกิจ (40(8)) หรือวิชาชีพอิสระ (40(6)) ซึ่งยังไม่รองรับ</small>
           <input type="text" inputmode="numeric" id="freelance" placeholder="0">
         </label>
+        <label class="check other"><input type="checkbox" id="otherIncome"> มีเงินได้ประเภทอื่นด้วย (ค่าเช่า ขายของ ดอกเบี้ย/ปันผล วิชาชีพอิสระ ฯลฯ)</label>
         <label>ภาษีที่ถูกหัก ณ ที่จ่ายทั้งปี
           <small>ดูจากหนังสือรับรอง 50 ทวิ</small>
           <input type="text" inputmode="numeric" id="withheld" placeholder="0">
@@ -313,7 +316,7 @@ details.how table{width:100%;font-size:.85rem;margin-top:6px}details.how td:last
         <label class="check"><input type="checkbox" id="spouse"> คู่สมรสไม่มีรายได้ (60,000)</label>
         <span></span>
         <label>บุตร (คนละ 30,000)
-          <small>คนที่ 1 หรือเกิดก่อนปี 2561</small>
+          <small>คนที่ 1 หรือเกิดก่อนปี 2561 · บุตรบุญธรรมไม่เกิน 3 คน</small>
           <input type="text" inputmode="numeric" id="child1" placeholder="0">
         </label>
         <label>บุตรคนที่ 2 ขึ้นไป เกิดตั้งแต่ปี 2561
@@ -323,6 +326,10 @@ details.how table{width:100%;font-size:.85rem;margin-top:6px}details.how td:last
         <label>เลี้ยงดูบิดามารดา (คนละ 30,000)
           <small>อายุ 60+ รายได้ไม่เกิน 30,000/ปี (สูงสุด 4 คน)</small>
           <select id="parents"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+        </label>
+        <label>ค่าฝากครรภ์และคลอดบุตร
+          <small>ตามจ่ายจริง ไม่เกิน 60,000 (คิดการตั้งครรภ์ 1 ครั้ง)</small>
+          <input type="text" inputmode="numeric" id="pregnancy" placeholder="0">
         </label>
         <label>อุปการะผู้พิการ/ทุพพลภาพ
           <small>คนละ 60,000</small>
@@ -384,14 +391,16 @@ details.how table{width:100%;font-size:.85rem;margin-top:6px}details.how td:last
           <input type="text" inputmode="numeric" id="eReceipt" placeholder="ไม่มีในปี 2569" disabled>
         </label>
         <label>เงินบริจาคทั่วไป
-          <small>ไม่เกิน 10% ของเงินได้หลังหักลดหย่อน</small>
+          <small>ไม่เกิน 10% ของเงินได้หลังหักลดหย่อนและบริจาค 2 เท่า</small>
           <input type="text" inputmode="numeric" id="donation" placeholder="0">
         </label>
         <label>เงินบริจาคการศึกษา/กีฬา/โรงพยาบาลรัฐ
-          <small>หักได้ 2 เท่า (รวมไม่เกิน 10%)</small>
+          <small>หักได้ 2 เท่า ไม่เกิน 10% (หักก่อนบริจาคทั่วไป)</small>
           <input type="text" inputmode="numeric" id="donation2x" placeholder="0">
         </label>
       </div>
+    <div class="unsup"><b>ยังไม่รองรับในเครื่องคำนวณนี้</b> (ถ้ามีรายการเหล่านี้ ภาษีจริงอาจต่างจากผลที่เห็น)
+        <ul id="unsupList"></ul><a href="accuracy.html#limits">ดูสถานะทุกรายการ →</a></div>
     </section>
 
     <!-- พื้นที่โฆษณา AdSense (ใส่โค้ด <ins class="adsbygoogle"> แทน div นี้) -->
@@ -448,7 +457,7 @@ details.how table{width:100%;font-size:.85rem;margin-top:6px}details.how td:last
         <a class="btn" href="rmf-vs-thaiesg.html">เทียบ RMF กับ ThaiESG →</a>
       </div>
 
-      <div id="payBox" class="tip" style="display:none;background:#eef2ff;border-color:#c7d2fe">
+      <div id="payBox" class="tip" style="display:none;background:#eef2ff;border-color:#c7d2fe"><p class="adlabel">ข้อมูลทางเลือก · มีลิงก์พันธมิตร (ไม่ใช่ส่วนของผลคำนวณ)</p>
         <h3 style="color:#1e40af">💳 จ่ายก้อนเดียวไม่ไหว?</h3>
         <ul>
           <li id="payInst"><b>ผ่อน 3 งวดกับสรรพากร</b> ไม่มีดอกเบี้ย (ภาษี 3,000 บาทขึ้นไป + ยื่นทันกำหนด) · <a href="pay-tax-installment.html">ดูวิธี</a></li>
@@ -519,7 +528,7 @@ function updateViz(gross, expense, ded, net, tax) {
 }
 /* ================= คำนวณ ================= */
 function calculate() {
-  const ids = ['salary','bonus','freelance','withheld','child1','child2','disabled','sso','lifeIns','healthIns','parentIns','rmf','pvd','pension','thaiesg','homeLoan','eReceipt','donation','donation2x'];
+  const ids = ['salary','bonus','freelance','withheld','child1','child2','disabled','sso','lifeIns','healthIns','parentIns','rmf','pvd','pension','thaiesg','homeLoan','eReceipt','pregnancy','donation','donation2x'];
   const inp = {}; ids.forEach(k => inp[k === 'salary' ? 'salaryMonthly' : k] = num(k));
   inp.parents = num('parents'); inp.spouse = $('spouse').checked;
   const R = KidTax.computeTax(inp, YEAR);
@@ -533,15 +542,19 @@ function calculate() {
     [`หักค่าใช้จ่าย ${RULES.expense.rate * 100}% ไม่เกิน ${fmt(RULES.expense.max)}`, '-' + fmt(expense)],
     ...R.items.map(x => [x.label, '-' + fmt(x.amt)]),
     ...(R.items.reduce((s, x) => s + x.amt, 0) > deductions ? [['ลดหย่อนเกินเงินได้ ใช้ได้เท่าที่เหลือ', '= -' + fmt(deductions)]] : []),
-    ...(donation ? [['เงินบริจาค (ไม่เกิน 10%)', '-' + fmt(donation)]] : []),
+    ...(R.donation2xDed ? [['บริจาค 2 เท่า (การศึกษา/กีฬา/รพ.รัฐ) ไม่เกิน 10%', '-' + fmt(R.donation2xDed)]] : []),
+    ...(R.donationGenDed ? [['บริจาคทั่วไป ไม่เกิน 10% ของยอดที่เหลือ', '-' + fmt(R.donationGenDed)]] : []),
     ['<b>เงินได้สุทธิ</b>', '<b>' + fmt(net) + '</b>'],
     ['ภาษีขั้นบันได', fmt(progTax)],
     ...(R.freelance >= RULES.minTax.threshold ? [['วิธีที่ 2: 0.5% ของเงินได้ 40(2)' + (R.minTax <= RULES.minTax.exempt ? ' (ไม่เกิน 5,000 ได้รับยกเว้น)' : ''), fmt(R.minTax)]] : []),
     ['<b>ภาษีที่ต้องเสีย</b>', '<b>' + fmt(tax) + '</b>'],
     ...(withheld ? [['หัก ณ ที่จ่ายแล้ว (50 ทวิ)', '-' + fmt(withheld)], ['<b>' + (diff < 0 ? 'ขอคืนได้' : 'ต้องจ่ายเพิ่ม') + '</b>', '<b>' + fmt(Math.abs(diff)) + '</b>']] : [])
   ].map(([l, v]) => `<tr><td>${l}</td><td>${v}</td></tr>`).join('');
-  $('warnBox').style.display = R.warnings.length ? 'block' : 'none';
-  $('warnBox').innerHTML = R.warnings.map(w => '⚠️ ' + w).join('<br>');
+  const warns = R.warnings.slice();
+  if ($('otherIncome').checked) warns.unshift('ผลนี้<b>ไม่รวม</b>เงินได้ประเภทอื่นที่คุณมี ภาษีจริงอาจสูงกว่านี้ ตรวจสอบกับระบบยื่นแบบของกรมสรรพากร');
+  $('warnBox').style.display = warns.length ? 'block' : 'none';
+  $('warnBox').innerHTML = warns.map(w => '⚠️ ' + w).join('<br>');
+  $('howList').innerHTML += `<tr><td colspan="2" class="incl"><b>คำนวณให้แล้ว:</b> เงินได้ 40(1), 40(2) · ค่าใช้จ่าย · ลดหย่อนที่กรอก · บริจาค · ขั้นบันได · วิธีที่ 2 (0.5%) · ภาษีหัก ณ ที่จ่าย<br><b>ยังไม่รวม:</b> เงินได้ 40(3)–40(8) · กอช. · บริจาคพรรคการเมือง · ประกันชีวิตคู่สมรส · สิทธิอายุ 65+ · เครดิตภาษีเงินปันผล</td></tr>`;
 
   // แสดงผล
   $('rGross').textContent = fmt(gross);
@@ -611,6 +624,7 @@ document.querySelectorAll('input[type=text]').forEach(el => {
   });
 });
 document.querySelectorAll('input[type=checkbox],select').forEach(el => el.addEventListener('change', calculate));
+$('unsupList').innerHTML = RULES.status.filter(x => x[1] === 'ยังไม่รองรับ').map(x => `<li>${x[0]}</li>`).join('');
 calculate();
 </script>
 </body>
